@@ -16,7 +16,7 @@ import os
 import re
 import sqlite3
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 DEFAULT_CAMEO_SQLITE = Path(
     r"C:\Program Files (x86)\CAMEO Chemicals 3.1.0"
@@ -32,7 +32,7 @@ BUNDLE_NAME = "cameo_nfpa.sqlite"
 
 _MIXTURE_RE = re.compile(
     r"\bMIXTURES?\b|\bSOLUTIONS?\b|\bWITH MORE THAN\b|\bWITH NOT MORE THAN\b",
-    re.I,
+    re.IGNORECASE,
 )
 
 
@@ -66,7 +66,7 @@ def _bundled_candidates() -> list[Path]:
     return out
 
 
-def resolve_cameo_sqlite(explicit: Path | None = None) -> Optional[Path]:
+def resolve_cameo_sqlite(explicit: Path | None = None) -> Path | None:
     env = (os.environ.get("CAMEO_SQLITE") or "").strip()
     ranked: list[Path] = []
     if explicit:
@@ -199,7 +199,7 @@ def _pack(
     }
 
 
-def lookup_cameo(cas: str, *, sqlite_path: Path | None = None) -> Optional[dict[str, Any]]:
+def lookup_cameo(cas: str, *, sqlite_path: Path | None = None) -> dict[str, Any] | None:
     """Return CAMEO chemical record for CAS, or None.
 
     NFPA ints are 0-4 or None (CAMEO has no diamond for that substance).
@@ -228,7 +228,7 @@ def lookup_cameo(cas: str, *, sqlite_path: Path | None = None) -> Optional[dict[
             con.close()
             if not rows:
                 return None
-            best = sorted(rows, key=_rank)[0]
+            best = min(rows, key=_rank)
             packed = _pack(
                 name=best["name"],
                 chem_id=best["id"],
@@ -277,7 +277,7 @@ def lookup_cameo(cas: str, *, sqlite_path: Path | None = None) -> Optional[dict[
 
 
 def cameo_hazard_metrics(cas: str) -> list[str]:
-    """P2OASys scorer strings: ``'{n} - Health (CAMEO Chemicals)'``."""
+    """TURI hazard scorer strings: ``'{n} - Health (CAMEO Chemicals)'``."""
     hit = lookup_cameo(cas)
     if not hit:
         return []
