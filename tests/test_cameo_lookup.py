@@ -2,9 +2,18 @@
 
 from pathlib import Path
 
+import pytest
+
 from utils.cameo_lookup import lookup_cameo, nfpa_property_rows
+from utils.diagnostics import artifact_status
 
 BUNDLE = Path(__file__).resolve().parents[1] / "data" / "cameo_nfpa.sqlite"
+
+# The bundled sqlite is a Git LFS object; CI checks out without LFS data.
+pytestmark = pytest.mark.skipif(
+    artifact_status(BUNDLE) != "present",
+    reason=f"data/cameo_nfpa.sqlite not available ({artifact_status(BUNDLE)})",
+)
 
 
 def test_cameo_prefers_pure_dcm_not_mixture():
