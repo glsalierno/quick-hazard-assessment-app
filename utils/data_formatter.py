@@ -153,6 +153,7 @@ def create_comprehensive_download_data(
             "cameo_name": (cameo_data or {}).get("name") or "",
             "pubchem": pubchem_data.get("nfpa") or "",
         },
+        "hazard_summary": pubchem_data.get("hazard_summary") or {},
         "ghs": {
             "h_codes": ghs.get("h_codes") or [],
             "p_codes": ghs.get("p_codes") or [],
