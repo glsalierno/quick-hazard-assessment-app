@@ -24,6 +24,8 @@ Streamlit may ask you to sign in before opening a hosted app. If you cannot acce
 - **DSSTox local:** CAS to DTXSID lookup from a local mapping file (no EPA API key)
 - **PubChem:** Properties, GHS H/P codes with phrase legends, flash point, vapor pressure, IUPAC name, SMILES
 - **CAMEO Chemicals NFPA 704:** local desktop sqlite or bundled `data/cameo_nfpa.sqlite` (not a website scrape)
+- **Hazard summary:** Short narrative from GHS codes, flash point, and toxicity screening bands
+- **Example report:** Bundled **1,3-dioxolane** (CAS `646-06-0`) snapshot that opens without a live PubChem fetch
 - **Molecular structure:** 2D rendering at the top of the report (client-side [smiles-drawer](https://github.com/reymond-group/smiles-drawer))
 - **Graceful fallback:** If the DSSTox file is missing, the app runs in **PubChem-only** mode
 - **Download:** Report as CSV
