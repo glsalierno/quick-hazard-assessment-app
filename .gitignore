@@ -30,3 +30,9 @@ reports/
 COMPTOX*.zip
 COMPTOX_Public (Documentation Folder)/
 COMPTOX_Public (Documentation Folder).zip
+
+# Local configs & secrets
+.env
+.env.local
+config.local.*
+*.local.*
