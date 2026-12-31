@@ -159,7 +159,7 @@ def draw_smiles_fallback(smiles_string: str | None, width: int = 400, height: in
 <html>
 <head>
     <meta charset="utf-8">
-    <script src="https://unpkg.com/smiles-drawer@2.0.2/dist/smiles-drawer.min.js"></script>
+    <script src="https://unpkg.com/smiles-drawer@2.0.2/dist/smiles-drawer.min.js" integrity="sha384-NUMxwndZ+vkU5uY3SLHM3mn2PJUhTKVyZkLQqScCQ2DRWubQui4VZIwRL+4L07ea" crossorigin="anonymous"></script>
     <style>
         body {{ margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100%; }}
         #drawing {{ width: {width}px; height: {height}px; }}
