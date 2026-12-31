@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="32" height="32">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .f0 { fill: #16986d }
+      .f1 { fill: #0c7158 }
+      .f2 { fill: #32bd87 }
+      .f3 { fill: #a4d95b }
+      .f4 { fill: #7ebe43 }
+      .f5 { fill: #ffda52 }
+      .f6 { fill: #f5b32a }
+      .f7 { fill: #ff9a48 }
+      .f8 { fill: #f37030 }
+      .f9 { fill: #ff6357 }
+      .f10 { fill: #e33f45 }
+    }
+  </style>
+  <path class="f0" fill="#117354" d="M.4 2.4 8 3.6V5.4L1 4Z"/>
+  <path class="f1" fill="#07513e" d="M8 3.6 15.6 2.4 15 4 8 5.4Z"/>
+  <path class="f2" fill="#1c9367" d="M.4 2.4 8 .55 15.6 2.4 8 4Z"/>
+  <path class="f3" fill="#90c54a" d="M1.4 4.8 8 6.12V8.06L2.7 7Z"/>
+  <path class="f4" fill="#689d38" d="M8 6.12 14.6 4.8 13.3 7 8 8.06Z"/>
+  <path class="f5" fill="#ffcb32" d="M3 7.85 8 8.85V10.66L4.2 9.9Z"/>
+  <path class="f6" fill="#e5a31e" d="M8 8.85 13 7.85 11.8 9.9 8 10.66Z"/>
+  <path class="f7" fill="#ff8732" d="M4.45 10.7 8 11.41V13.26L5.7 12.8Z"/>
+  <path class="f8" fill="#db5e20" d="M8 11.41 11.55 10.7 10.3 12.8 8 13.26Z"/>
+  <path class="f9" fill="#ee4743" d="M6 13.6 8 14V16L7.5 15.8Z"/>
+  <path class="f10" fill="#bc2636" d="M8 14 10 13.6 8.5 15.8 8 16Z"/>
+</svg>

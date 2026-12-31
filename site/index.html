@@ -23,7 +23,9 @@
   <meta name="twitter:description" content="Interactive web app for chemical hazard assessment from PubChem and local DSSTox. Input a CAS number or chemical name to get the molecular structure, GHS phrases, DTXSID, and properties.">
   <meta name="twitter:image" content="https://glsalierno.github.io/quick-hazard-assessment-app/assets/og-preview.png">
   <meta name="twitter:image:alt" content="Quick Hazard Assessment — Web-based chemical hazard assessment">
-  <link rel="icon" href="assets/hierarchy-banner.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="preload" href="vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/pico-2.1.1.jade.min.css">
   <link rel="stylesheet" href="style.css">
@@ -33,7 +35,7 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#main"><img src="assets/hierarchy-banner.svg" alt="" width="36" height="36">Quick Hazard Assessment</a>
+      <a class="brand" href="#main"><picture><source media="(prefers-color-scheme: light)" srcset="assets/logo.svg"><img src="assets/logo-dark.svg" alt="" width="36" height="36"></picture>Quick Hazard Assessment</a>
       <nav aria-label="Main">
         <ul>
           <li><a href="#download">Download</a></li>
@@ -63,7 +65,7 @@
           <p class="intro-meta">Built with Streamlit · Python · MIT-licensed software</p>
         </div>
         <figure class="preview">
-          <img src="assets/hierarchy-banner.svg" alt="Quick Hazard Assessment hierarchy graphic" width="1000" height="500">
+          <picture><source media="(prefers-color-scheme: light)" srcset="assets/logo.svg"><img src="assets/logo-dark.svg" alt="Quick Hazard Assessment logo" width="512" height="512"></picture>
           <figcaption>Quick Hazard Assessment hierarchy graphic.</figcaption>
         </figure>
 

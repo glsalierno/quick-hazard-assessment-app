@@ -189,7 +189,8 @@ code { overflow-wrap: anywhere; }
 .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 68px; }
 .brand { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--ink); text-decoration: none; font-weight: 680; font-size: 1.1rem; letter-spacing: -0.02em; white-space: nowrap; }
 .brand:hover { color: var(--ink); }
-.brand img { width: 34px; height: 34px; border-radius: 9px; }
+.brand picture { display: flex; flex: none; }
+.brand img { width: 36px; height: 36px; }
 .topbar nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.35rem; list-style: none; margin: 0; padding: 0; }
 .topbar nav a {
   color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 520;
@@ -266,7 +267,7 @@ code { overflow-wrap: anywhere; }
   mask-composite: exclude;
 }
 .preview figcaption { padding: 0.7rem 0.5rem 0.2rem; color: var(--muted); font-size: 0.86rem; }
-.preview img { background: #fff; border-radius: 15px; width: 100%; }
+.preview img { width: min(100%, 360px); margin: 1.5rem auto 0.5rem; }
 
 /* Sections */
 .block { padding: 5rem 0; border-top: 1px solid var(--line); }
