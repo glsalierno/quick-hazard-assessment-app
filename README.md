@@ -1,4 +1,4 @@
-# <img src="hierarchy-banner.svg" alt="Hierarchy of Controls pyramid" width="52" style="vertical-align: -4px;" /> Quick Hazard Assessment - Streamlit App <img src="hierarchy-banner.svg" alt="Hierarchy of Controls pyramid" width="52" style="vertical-align: -4px;" />
+# <picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/logo.svg"><img src="assets/logo.svg" alt="Quick Hazard Assessment logo" width="52" height="52" style="vertical-align: middle;" /></picture> Quick Hazard Assessment - Streamlit App
 
 ﻿Interactive web app for **chemical hazard assessment** from **PubChem** and **DSSTox local** (no API key required). Part of the [quick_hazard_assessment](https://github.com/glsalierno/quick_hazard_assessment) ecosystem.
 
