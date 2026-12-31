@@ -1,4 +1,4 @@
-/* SpectraReason landing page, restyled on Pico CSS v2.1.1 (jade theme, vendored in vendor/). */
+/* Landing page, restyled on Pico CSS v2.1.1 (vendored in vendor/), with green and blue-gray colors. */
 
 /* Inter Variable, latin subsets (SIL Open Font License 1.1, see vendor/LICENSE-inter.txt). */
 @font-face {
@@ -21,29 +21,30 @@
 /* Dark palette: the default, so the page is dark-first. */
 :root {
   color-scheme: dark;
-  --bg: #070b12;
-  --surface: #0d1420;
-  --surface-2: #111a29;
-  --ink: #edf2f7;
-  --muted: #a3b2c2;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
-  --accent: #5fd3c4;
-  --accent-hover: #8fe3d7;
-  --accent-ink: #04191a;
-  --accent-soft: rgba(95, 211, 196, 0.12);
-  --glow-1: rgba(24, 170, 165, 0.30);
-  --glow-2: rgba(50, 110, 220, 0.22);
-  --glow-3: rgba(24, 170, 165, 0.10);
-  --glass: rgba(7, 11, 18, 0.66);
+  --bg: #0c1d27;
+  --surface: #153243;
+  --surface-2: #102632;
+  --ink: #ffffff;
+  --muted: #c5d3db;
+  --line: rgba(233, 237, 239, 0.12);
+  --line-strong: rgba(233, 237, 239, 0.22);
+  --accent: #92c154;
+  --accent-hover: #a2ca6d;
+  --secondary: #82c4e7;
+  --accent-ink: #0c1d27;
+  --accent-soft: rgba(100, 167, 11, 0.16);
+  --glow-1: rgba(100, 167, 11, 0.24);
+  --glow-2: rgba(0, 107, 166, 0.38);
+  --glow-3: rgba(40, 82, 104, 0.30);
+  --glass: rgba(12, 29, 39, 0.74);
   --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.8);
   --card-shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 26px 50px -24px rgba(0, 0, 0, 0.9);
-  --code-bg: #060b13;
-  --focus: #ffca72;
-  --footer-bg: #05080e;
-  --footer-ink: #eef3f8;
-  --footer-muted: #b4c2d1;
-  --footer-link: #8fe0d3;
+  --code-bg: #09141b;
+  --focus: #82c4e7;
+  --footer-bg: #09141b;
+  --footer-ink: #ffffff;
+  --footer-muted: #c5d3db;
+  --footer-link: #a2ca6d;
   --radius: 20px;
   --radius-sm: 12px;
   --font: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -56,49 +57,73 @@
   :root {
   
     color-scheme: light;
-    --bg: #f7f9fb;
+    --bg: #f4f6f7;
     --surface: #ffffff;
-    --surface-2: #f0f4f6;
-    --ink: #0b1622;
-    --muted: #4a5a6a;
-    --line: rgba(11, 22, 34, 0.10);
-    --line-strong: rgba(11, 22, 34, 0.18);
-    --accent: #0b6b6f;
-    --accent-hover: #084f53;
+    --surface-2: #e9edef;
+    --ink: #292c2d;
+    --muted: #285268;
+    --line: rgba(21, 50, 67, 0.12);
+    --line-strong: rgba(21, 50, 67, 0.22);
+    --accent: #3c6407;
+    --accent-hover: #315105;
+    --secondary: #006ba6;
     --accent-ink: #ffffff;
-    --accent-soft: rgba(11, 107, 111, 0.10);
-    --glow-1: rgba(20, 160, 160, 0.22);
-    --glow-2: rgba(56, 120, 220, 0.14);
-    --glow-3: rgba(20, 160, 160, 0.10);
-    --glass: rgba(247, 249, 251, 0.72);
+    --accent-soft: rgba(100, 167, 11, 0.12);
+    --glow-1: rgba(100, 167, 11, 0.20);
+    --glow-2: rgba(0, 107, 166, 0.16);
+    --glow-3: rgba(40, 82, 104, 0.10);
+    --glass: rgba(244, 246, 247, 0.78);
     --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 10px 30px -18px rgba(11, 22, 34, 0.25);
     --card-shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 22px 44px -22px rgba(11, 22, 34, 0.35);
-    --code-bg: #0b1422;
-    --code-ink: #e6eef6;
+    --code-bg: #0c1d27;
+    --code-ink: #f4f6f7;
     --code-line: rgba(255, 255, 255, 0.08);
-    --focus: #b45309;
-    --footer-bg: #0a1320;
-    --footer-ink: #eef3f8;
-    --footer-muted: #b4c2d1;
-    --footer-link: #8fe0d3;
+    --focus: #006ba6;
+    --footer-bg: #153243;
+    --footer-ink: #ffffff;
+    --footer-muted: #c5d3db;
+    --footer-link: #a2ca6d;
   }
 }
 
 /* Map the palette onto Pico's variables so Pico components follow it. */
-:root {
+:root:root {
   --pico-font-family: var(--font);
   --pico-font-family-sans-serif: var(--font);
   --pico-font-family-monospace: var(--mono);
   --pico-background-color: var(--bg);
   --pico-color: var(--ink);
   --pico-muted-color: var(--muted);
+  --pico-muted-border-color: var(--line-strong);
+  --pico-border-color: var(--line);
+  --pico-h1-color: var(--ink);
+  --pico-h2-color: var(--ink);
+  --pico-h3-color: var(--ink);
+  --pico-h4-color: var(--ink);
+  --pico-h5-color: var(--ink);
+  --pico-h6-color: var(--ink);
   --pico-primary: var(--accent);
+  --pico-primary-background: var(--accent);
+  --pico-primary-border: var(--accent);
   --pico-primary-hover: var(--accent-hover);
+  --pico-primary-hover-background: var(--accent-hover);
+  --pico-primary-hover-border: var(--accent-hover);
+  --pico-primary-inverse: var(--accent-ink);
+  --pico-primary-focus: var(--accent-soft);
   --pico-primary-underline: var(--accent-soft);
+  --pico-primary-hover-underline: var(--accent-hover);
+  --pico-secondary: var(--secondary);
+  --pico-secondary-background: var(--secondary);
+  --pico-secondary-border: var(--secondary);
+  --pico-secondary-hover: var(--secondary);
   --pico-border-radius: var(--radius-sm);
   --pico-card-background-color: var(--surface);
   --pico-card-border-color: var(--line);
   --pico-card-sectioning-background-color: var(--surface-2);
+  --pico-mark-background-color: var(--accent-soft);
+  --pico-mark-color: var(--ink);
+  --pico-progress-color: var(--accent);
+  --pico-switch-checked-background-color: var(--accent);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -318,15 +343,15 @@ pre:focus-visible { outline-offset: -3px; }
   position: absolute; top: 0.6rem; right: 0.6rem; z-index: 2;
   width: auto; margin: 0; padding: 0.28rem 0.7rem;
   border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 8px;
-  background: #16202e; color: #dbe6f0;
+  background: #153243; color: #f4f6f7;
   box-shadow: none;
   font: 600 0.78rem/1.3 var(--font); cursor: pointer;
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 .copy-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.3); color: #fff; }
-.copy-btn[data-state="copied"] { color: #8fe3d7; border-color: rgba(143, 227, 215, 0.5); }
-.copy-btn:focus-visible { outline-color: #ffca72; }
+.copy-btn[data-state="copied"] { color: #a2ca6d; border-color: rgba(154, 198, 96, 0.5); }
+.copy-btn:focus-visible { outline-color: #82c4e7; }
 .terminal pre { padding-right: 4.5rem; }
 .optional .copy-btn, .citation-bib .copy-btn { top: 0.6rem; }
 .optional { margin-top: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 0 1.25rem; }
@@ -432,7 +457,7 @@ pre:focus-visible { outline-offset: -3px; }
 .bottom .bottom-title { color: var(--footer-ink); font-size: 1.15rem; font-weight: 680; margin-bottom: 0.3rem; }
 .bottom a { color: var(--footer-link); }
 .bottom-links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; font-weight: 580; }
-.bottom :focus-visible { outline-color: #ffca72; }
+.bottom :focus-visible { outline-color: #82c4e7; }
 
 /* Scroll reveal (only when JavaScript runs and motion is allowed) */
 @media (prefers-reduced-motion: no-preference) {
@@ -514,4 +539,12 @@ pre:focus-visible { outline-offset: -3px; }
 }
 @media (max-width: 800px) {
   .steps-4, .steps-3, .hub-cards { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Light mode: darken the primary button gradient and hover state so white text stays readable. */
+@media (prefers-color-scheme: light) {
+  .btn-primary {
+    background: linear-gradient(180deg, var(--accent), var(--accent-hover));
+  }
+  .btn-primary:hover { filter: brightness(0.92); }
 }
