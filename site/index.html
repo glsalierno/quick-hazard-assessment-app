@@ -5,9 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quick Hazard Assessment — Web-based chemical hazard assessment</title>
   <meta name="description" content="Interactive web app for chemical hazard assessment from PubChem and local DSSTox. Input a CAS number or chemical name to get the molecular structure, GHS phrases, DTXSID, and properties.">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#070b12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f9fb" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://glsalierno.github.io/quick-hazard-assessment-app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Quick Hazard Assessment">
+  <meta property="og:title" content="Quick Hazard Assessment — Web-based chemical hazard assessment">
+  <meta property="og:description" content="Interactive web app for chemical hazard assessment from PubChem and local DSSTox. Input a CAS number or chemical name to get the molecular structure, GHS phrases, DTXSID, and properties.">
+  <meta property="og:url" content="https://glsalierno.github.io/quick-hazard-assessment-app/">
+  <meta property="og:image" content="https://glsalierno.github.io/quick-hazard-assessment-app/assets/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quick Hazard Assessment — Web-based chemical hazard assessment">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quick Hazard Assessment — Web-based chemical hazard assessment">
+  <meta name="twitter:description" content="Interactive web app for chemical hazard assessment from PubChem and local DSSTox. Input a CAS number or chemical name to get the molecular structure, GHS phrases, DTXSID, and properties.">
+  <meta name="twitter:image" content="https://glsalierno.github.io/quick-hazard-assessment-app/assets/og-preview.png">
+  <meta name="twitter:image:alt" content="Quick Hazard Assessment — Web-based chemical hazard assessment">
   <link rel="icon" href="assets/hierarchy-banner.svg">
+  <link rel="preload" href="vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/pico-2.1.1.jade.min.css">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -29,7 +49,8 @@
 
   <main id="main">
     <section class="intro" aria-labelledby="title">
-      <div class="wrap intro-grid solo">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap intro-grid">
         <div>
           <p class="release-line"><a class="version" href="https://github.com/glsalierno/quick-hazard-assessment-app/releases/tag/v2.0.0">v2.0.0</a></p>
           <h1 id="title">Quick Hazard Assessment</h1>
@@ -41,6 +62,11 @@
           </div>
           <p class="intro-meta">Built with Streamlit · Python · MIT-licensed software</p>
         </div>
+        <figure class="preview">
+          <img src="assets/hierarchy-banner.svg" alt="Quick Hazard Assessment hierarchy graphic" width="1000" height="500">
+          <figcaption>Quick Hazard Assessment hierarchy graphic.</figcaption>
+        </figure>
+
       </div>
     </section>
 
@@ -79,21 +105,21 @@
           <div class="commands">
             <div class="terminal">
               <h4>Windows (PowerShell)</h4>
-              <pre tabindex="0" role="region" aria-label="Windows (PowerShell) commands"><code>git clone https://github.com/glsalierno/quick-hazard-assessment-app.git
+              <div class="codeblock"><button type="button" class="copy-btn" data-copy hidden aria-label="Copy Windows (PowerShell) commands">Copy</button><pre tabindex="0" role="region" aria-label="Windows (PowerShell) commands"><code>git clone https://github.com/glsalierno/quick-hazard-assessment-app.git
 cd quick-hazard-assessment-app
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-streamlit run app.py</code></pre>
+streamlit run app.py</code></pre></div>
             </div>
             <div class="terminal">
               <h4>macOS or Linux (bash/zsh)</h4>
-              <pre tabindex="0" role="region" aria-label="macOS or Linux (bash/zsh) commands"><code>git clone https://github.com/glsalierno/quick-hazard-assessment-app.git
+              <div class="codeblock"><button type="button" class="copy-btn" data-copy hidden aria-label="Copy macOS or Linux (bash/zsh) commands">Copy</button><pre tabindex="0" role="region" aria-label="macOS or Linux (bash/zsh) commands"><code>git clone https://github.com/glsalierno/quick-hazard-assessment-app.git
 cd quick-hazard-assessment-app
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-streamlit run app.py</code></pre>
+streamlit run app.py</code></pre></div>
             </div>
           </div>
           <p class="note">Open the URL shown in the terminal (usually http://localhost:8501). <strong>First lookup:</strong> enter <code>67-64-1</code> (acetone), then check the chemical identity, GHS hazard statements, and available properties. You can download the report as CSV.</p>
@@ -207,6 +233,19 @@ streamlit run app.py</code></pre>
             <li><span>Concept DOI (all versions)</span><a href="https://doi.org/10.5281/zenodo.19056293">10.5281/zenodo.19056293</a></li>
             <li><span>Version 1.1.0 (cited in the README)</span><a href="https://doi.org/10.5281/zenodo.19056294">10.5281/zenodo.19056294</a></li>
           </ul>
+        
+          <div class="codeblock citation-bib">
+            <p class="codeblock-label" id="bibtex-label">BibTeX</p>
+            <button type="button" class="copy-btn" data-copy hidden aria-label="Copy BibTeX citation">Copy</button>
+            <pre tabindex="0" role="region" aria-labelledby="bibtex-label"><code>@software{salierno_quick_hazard_assessment_2026,
+  author  = {Salierno, Gabriel},
+  title   = {{Quick Hazard Assessment: Web-based chemical hazard assessment}},
+  year    = {2026},
+  version = {2.0.0},
+  doi     = {10.5281/zenodo.19056293},
+  url     = {https://github.com/glsalierno/quick-hazard-assessment-app}
+}</code></pre>
+          </div>
         </div>
       </div>
     </section>
@@ -225,5 +264,6 @@ streamlit run app.py</code></pre>
       </nav>
     </div>
   </footer>
+  <script src="site.js" defer></script>
 </body>
 </html>

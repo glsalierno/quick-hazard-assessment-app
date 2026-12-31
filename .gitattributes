@@ -32,3 +32,4 @@ DSS/cas_dtxsid_mapping.csv !filter !diff !merge
 COMPTOX_Public/**/*.xlsx filter=lfs diff=lfs merge=lfs -text
 COMPTOX_Public/**/*.sql filter=lfs diff=lfs merge=lfs -text
 data/*.sqlite filter=lfs diff=lfs merge=lfs -text
+*.woff2 binary
