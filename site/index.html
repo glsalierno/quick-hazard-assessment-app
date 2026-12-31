@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick Hazard Assessment — Web-based chemical hazard assessment</title>
+  <meta name="description" content="Interactive web app for chemical hazard assessment from PubChem and local DSSTox. Input a CAS number or chemical name to get the molecular structure, GHS phrases, DTXSID, and properties.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/hierarchy-banner.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#main"><img src="assets/hierarchy-banner.svg" alt="" width="36" height="36">Quick Hazard Assessment</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#download">Download</a></li>
+          <li><a href="#workflow">How it works</a></li>
+          <li><a href="#docs">Documentation</a></li>
+          <li><a href="#examples">Examples</a></li>
+          <li><a href="#cite">Citation</a></li>
+          <li><a href="https://github.com/glsalierno/quick-hazard-assessment-app">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="title">
+      <div class="wrap intro-grid solo">
+        <div>
+          <p class="release-line"><a class="version" href="https://github.com/glsalierno/quick-hazard-assessment-app/releases/tag/v2.0.0">v2.0.0</a></p>
+          <h1 id="title">Quick Hazard Assessment</h1>
+          <p class="summary">Interactive web app for <strong>chemical hazard assessment</strong> from <strong>PubChem</strong> and <strong>DSSTox local</strong> (no API key required).</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#download">Get the app</a>
+            <a class="btn" href="https://quick-hazard-assessment-app.streamlit.app/">Open the hosted app</a>
+            <a class="btn" href="https://github.com/glsalierno/quick-hazard-assessment-app">View source</a>
+          </div>
+          <p class="intro-meta">Built with Streamlit · Python · MIT-licensed software</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="kicker">Latest release · April 30, 2026</p>
+          <h2 id="download-title">Get Quick Hazard Assessment v2.0.0</h2>
+          <p>Use a hosted app in the browser, or run the app locally from the source release. The release has no separate download files, so the source archives below are the release downloads.</p>
+        </div>
+        <div class="cards">
+          <article class="cardlet featured">
+            <p class="tag">Recommended</p>
+            <h3>Hosted app</h3>
+            <p>Look up a chemical by CAS number or name. Results use PubChem and DSSTox when the deployment has loaded the mapping.</p>
+            <p class="card-end"><a href="https://quick-hazard-assessment-app.streamlit.app/">Open the classic hosted app →</a></p>
+          </article>
+          <article class="cardlet">
+            <p class="tag">Hosted demo</p>
+            <h3>v2.0 hosted demo</h3>
+            <p>The same lookup plus the REACH/IUCLID demo when its data are available. The demo contains selected dossiers only; missing results do not mean no data exist.</p>
+            <p class="card-end"><a href="https://quick-hazard-assessment-v2.streamlit.app/">Open the v2.0 demo →</a></p>
+          </article>
+          <article class="cardlet">
+            <p class="tag">Source release</p>
+            <h3>Source archives</h3>
+            <p>GitHub source archives for the v2.0.0 tag, for running the app locally.</p>
+            <p class="card-end"><a href="https://github.com/glsalierno/quick-hazard-assessment-app/archive/refs/tags/v2.0.0.zip">Download source .zip →</a></p>
+          </article>
+        </div>
+        <p class="note"><a href="https://github.com/glsalierno/quick-hazard-assessment-app/releases/tag/v2.0.0">v2.0.0 release notes</a> · <a href="https://github.com/glsalierno/quick-hazard-assessment-app/archive/refs/tags/v2.0.0.tar.gz">source .tar.gz</a> · <a href="https://github.com/glsalierno/quick-hazard-assessment-app/releases">All releases</a> · Streamlit may ask you to sign in before opening a hosted app.</p>
+
+        <div class="install" id="install">
+          <h3>Run locally</h3>
+          <p>Start with PubChem without an API key. Add DSSTox and ToxValDB as needed. For full offline REACH/IUCLID data or optional OPERA integration, follow the <a href="https://github.com/glsalierno/quick-hazard-assessment-app/blob/v2.0.0/README.md">v2.0 local setup</a>.</p>
+          <div class="commands">
+            <div class="terminal">
+              <h4>Windows (PowerShell)</h4>
+              <pre tabindex="0" role="region" aria-label="Windows (PowerShell) commands"><code>git clone https://github.com/glsalierno/quick-hazard-assessment-app.git
+cd quick-hazard-assessment-app
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+streamlit run app.py</code></pre>
+            </div>
+            <div class="terminal">
+              <h4>macOS or Linux (bash/zsh)</h4>
+              <pre tabindex="0" role="region" aria-label="macOS or Linux (bash/zsh) commands"><code>git clone https://github.com/glsalierno/quick-hazard-assessment-app.git
+cd quick-hazard-assessment-app
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+streamlit run app.py</code></pre>
+            </div>
+          </div>
+          <p class="note">Open the URL shown in the terminal (usually http://localhost:8501). <strong>First lookup:</strong> enter <code>67-64-1</code> (acetone), then check the chemical identity, GHS hazard statements, and available properties. You can download the report as CSV.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-tint" id="workflow" aria-labelledby="workflow-title">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="kicker">How it works</p>
+          <h2 id="workflow-title">From a CAS number or name to a hazard report</h2>
+          <p>The app combines public PubChem data with local DSSTox identifiers and falls back to PubChem-only mode when the DSSTox file is missing.</p>
+        </div>
+        <ol class="steps steps-4">
+          <li><h3>Enter a chemical</h3><p>Type a CAS number (for example <code>67-64-1</code>) or a chemical name.</p></li>
+          <li><h3>Match DSSTox</h3><p>Look up the DTXSID from a local CAS-to-DTXSID mapping file, with no EPA API key.</p></li>
+          <li><h3>Fetch PubChem data</h3><p>Retrieve properties, GHS H/P codes with phrase legends, flash point, vapor pressure, IUPAC name, and SMILES.</p></li>
+          <li><h3>Review and download</h3><p>See the 2D structure, a short hazard summary from GHS codes, flash point, and toxicity screening bands, and download the report as CSV.</p></li>
+        </ol>
+        <figure class="diagram">
+          <svg class="wide" viewBox="0 0 1080 130" role="img" aria-labelledby="dg-w-t dg-w-d">
+<title id="dg-w-t">Workflow</title>
+<desc id="dg-w-d">CAS or name then DSSTox lookup then PubChem data then Hazard report</desc>
+<defs><marker id="arr-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0 L10 5 L0 10Z"/></marker></defs>
+<rect class="dg-main" x="10.0" y="22" width="239.5" height="86" rx="12"/>
+<text class="dg-title" x="129.8" y="58">CAS or name</text>
+<text class="dg-sub" x="129.8" y="84">Input</text>
+<path class="dg-line" d="M249.5 65 H279.5" marker-end="url(#arr-w)"/>
+<rect class="dg-box" x="283.5" y="22" width="239.5" height="86" rx="12"/>
+<text class="dg-title" x="403.2" y="58">DSSTox lookup</text>
+<text class="dg-sub" x="403.2" y="84">Local CAS to DTXSID</text>
+<path class="dg-line" d="M523.0 65 H553.0" marker-end="url(#arr-w)"/>
+<rect class="dg-box" x="557.0" y="22" width="239.5" height="86" rx="12"/>
+<text class="dg-title" x="676.8" y="58">PubChem data</text>
+<text class="dg-sub" x="676.8" y="84">Properties and GHS</text>
+<path class="dg-line" d="M796.5 65 H826.5" marker-end="url(#arr-w)"/>
+<rect class="dg-main" x="830.5" y="22" width="239.5" height="86" rx="12"/>
+<text class="dg-title" x="950.2" y="58">Hazard report</text>
+<text class="dg-sub" x="950.2" y="84">Structure, summary, CSV</text>
+</svg>
+<svg class="narrow" viewBox="0 0 320 430" role="img" aria-labelledby="dg-n-t dg-n-d">
+<title id="dg-n-t">Workflow</title>
+<desc id="dg-n-d">CAS or name then DSSTox lookup then PubChem data then Hazard report</desc>
+<defs><marker id="arr-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0 L10 5 L0 10Z"/></marker></defs>
+<rect class="dg-main" x="10" y="10" width="300" height="70" rx="12"/>
+<text class="dg-title" x="160" y="39">CAS or name</text>
+<text class="dg-sub" x="160" y="63">Input</text>
+<path class="dg-line" d="M160 80 V111" marker-end="url(#arr-n)"/>
+<rect class="dg-box" x="10" y="115" width="300" height="70" rx="12"/>
+<text class="dg-title" x="160" y="144">DSSTox lookup</text>
+<text class="dg-sub" x="160" y="168">Local CAS to DTXSID</text>
+<path class="dg-line" d="M160 185 V216" marker-end="url(#arr-n)"/>
+<rect class="dg-box" x="10" y="220" width="300" height="70" rx="12"/>
+<text class="dg-title" x="160" y="249">PubChem data</text>
+<text class="dg-sub" x="160" y="273">Properties and GHS</text>
+<path class="dg-line" d="M160 290 V321" marker-end="url(#arr-n)"/>
+<rect class="dg-main" x="10" y="325" width="300" height="70" rx="12"/>
+<text class="dg-title" x="160" y="354">Hazard report</text>
+<text class="dg-sub" x="160" y="378">Structure, summary, CSV</text>
+</svg>
+          <figcaption>Lookup flow as described in the README feature list.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block" id="docs" aria-labelledby="docs-title">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="kicker">Guides and reference</p>
+          <h2 id="docs-title">Documentation</h2>
+          <p>Setup notes, deployment, and the optional local database.</p>
+        </div>
+        <ul class="doc-list">
+          <li><a href="https://github.com/glsalierno/quick-hazard-assessment-app#readme"><div><strong>README</strong><span>Features, local setup, and deployment.</span></div></a></li>
+          <li><a href="https://github.com/glsalierno/quick-hazard-assessment-app/blob/v2.0.0/README.md"><div><strong>v2.0 local setup</strong><span>Full offline REACH/IUCLID data and optional OPERA integration.</span></div></a></li>
+          <li><a href="https://github.com/glsalierno/quick-hazard-assessment-app/blob/main/DSS/README.md"><div><strong>DSSTox mapping</strong><span>Column names, Excel support, and Streamlit Cloud notes.</span></div></a></li>
+          <li><a href="https://github.com/glsalierno/quick-hazard-assessment-app/blob/main/SECURITY.md"><div><strong>Security policy</strong><span>How to report a vulnerability.</span></div></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block block-tint" id="examples" aria-labelledby="examples-title">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="kicker">Examples and templates</p>
+          <h2 id="examples-title">Bundled example report</h2>
+          <p>The repository includes one saved report that opens without a live PubChem fetch.</p>
+        </div>
+        <div class="cards single">
+          <article class="cardlet list-card">
+            <h3>Example report</h3>
+            <p>Bundled 1,3-dioxolane (CAS 646-06-0) snapshot.</p>
+            <ul class="file-list">
+              <li><a href="https://github.com/glsalierno/quick-hazard-assessment-app/blob/main/data/example_reports/1_3_dioxolane.json">1_3_dioxolane.json</a><span>Saved PubChem snapshot used as the example report.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="cite" aria-labelledby="cite-title">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="kicker">Cite this software</p>
+          <h2 id="cite-title">Citation</h2>
+        </div>
+        <div class="citation">
+          <p class="citation-note">If this tool contributes to your research, please cite it using the Zenodo record.</p>
+          <ul class="citation-links">
+            <li><span>Concept DOI (all versions)</span><a href="https://doi.org/10.5281/zenodo.19056293">10.5281/zenodo.19056293</a></li>
+            <li><span>Version 1.1.0 (cited in the README)</span><a href="https://doi.org/10.5281/zenodo.19056294">10.5281/zenodo.19056294</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <div class="wrap bottom-inner">
+      <div>
+        <p class="bottom-title">Quick Hazard Assessment v2.0.0</p>
+        <p>Software released under the <a href="https://github.com/glsalierno/quick-hazard-assessment-app/blob/main/LICENSE">MIT License</a>.</p>
+      </div>
+      <nav class="bottom-links" aria-label="Contact and project links">
+        <a href="https://github.com/glsalierno/quick-hazard-assessment-app/issues">Contact via GitHub comment</a>
+        <a href="https://orcid.org/0000-0002-2903-0575">ORCID</a>
+        <a href="https://github.com/glsalierno/quick-hazard-assessment-app/issues/new">Open a new issue</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
