@@ -1,0 +1,58 @@
+name: streamlit-smoke
+
+# Browser smoke test for the Streamlit app: starts it headless and checks in
+# headless Chromium (Playwright) that it renders without an exception box,
+# shows its key widgets, and enforces the upload size limit.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  streamlit-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install app dependencies, Playwright (pinned) and pytest
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install playwright==1.66.1 pytest-playwright==0.10.0 pytest==9.2.0
+      - name: Cache the Chromium browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-1.66.1-chromium-${{ runner.os }}
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Start the Streamlit app headless
+        env:
+          STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+        run: |
+          python -m streamlit run app.py --server.headless true --server.port 8501 --server.address 127.0.0.1 > streamlit-smoke.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf http://127.0.0.1:8501/_stcore/health > /dev/null; then echo "app is up"; exit 0; fi
+            sleep 2
+          done
+          echo "app did not start"; cat streamlit-smoke.log; exit 1
+      - name: Run the Streamlit smoke tests
+        env:
+          APP_URL: http://127.0.0.1:8501
+          EXPECT_TEXT: "Quick Hazard Assessment|Enter CAS number or chemical name:|Assess"
+          EXPECT_UPLOAD_LIMIT: "none"
+        run: python -m pytest browser_smoke/streamlit_smoke.py -v -rxXs --browser chromium
+      - name: Show the Streamlit log
+        if: always()
+        run: cat streamlit-smoke.log || true
