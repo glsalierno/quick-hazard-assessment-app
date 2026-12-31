@@ -54,7 +54,7 @@ def app_page(browser):
     # Wait until Streamlit finishes running the script.
     try:
         page.wait_for_selector('[data-testid="stStatusWidget"]', state="detached", timeout=APP_TIMEOUT_MS)
-    except Exception:  # noqa: BLE001 - status widget may never appear
+    except Exception:  # noqa: BLE001, S110 - status widget may never appear
         pass
     page.wait_for_timeout(1500)
     page.errors = errors  # type: ignore[attr-defined]
@@ -91,7 +91,7 @@ def _open_expanders(page):
         for i in range(closed.count()):
             try:
                 closed.nth(i).click(timeout=5000)
-            except Exception:  # noqa: BLE001 - expander may already be open
+            except Exception:  # noqa: BLE001, S110 - expander may already be open
                 pass
         page.wait_for_timeout(800)
 
