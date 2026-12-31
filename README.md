@@ -2,6 +2,8 @@
 
 ﻿Interactive web app for **chemical hazard assessment** from **PubChem** and **DSSTox local** (no API key required). Part of the [quick_hazard_assessment](https://github.com/glsalierno/quick_hazard_assessment) ecosystem.
 
+Landing page: [Quick Hazard Assessment site](https://glsalierno.github.io/quick-hazard-assessment-app/) (published from `site/` once GitHub Pages is enabled).
+
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://quick-hazard-assessment-app.streamlit.app)
 
 ---
