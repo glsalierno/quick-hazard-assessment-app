@@ -41,6 +41,16 @@ def main() -> None:
     )
     if not xlsx_files:
         print(f"No .xlsx files in {dss}", file=sys.stderr)
+        print(
+            "The DSSTox Excel dumps are no longer stored in this repository. "
+            "To rebuild DSS/cas_dtxsid_mapping.csv, download the DSSTox files from the "
+            "EPA CompTox downloads page "
+            "(https://www.epa.gov/comptox-tools/downloadable-computational-toxicology-data) "
+            "or the DSSTox figshare datasets linked in DSS/README.md, put the .xlsx files in DSS/, "
+            "and run this script again. The committed DSS/cas_dtxsid_mapping.csv and "
+            "data/chemical_db.sqlite are what the app uses.",
+            file=sys.stderr,
+        )
         sys.exit(1)
 
     print(f"Reading {len(xlsx_files)} Excel files...")
