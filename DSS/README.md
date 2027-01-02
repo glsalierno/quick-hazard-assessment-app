@@ -60,7 +60,7 @@ To get DTXSID on the deployed app:
    ```bash
    python scripts/build_dss_csv.py
    ```
-   This creates `DSS/cas_dtxsid_mapping.csv`. The repo is set up so this file is **not** in LFS (see `.gitattributes`), so Cloud gets the real file.
+   This creates `DSS/cas_dtxsid_mapping.csv`. The DSSTox Excel dumps (`DSSToxDump*.xlsx`) are no longer stored in this repository. If you need to rebuild the CSV, download the DSSTox files from the [EPA CompTox downloadable data page](https://www.epa.gov/comptox-tools/downloadable-computational-toxicology-data) (or the figshare datasets under **Source** above), place the `.xlsx` files in `DSS/`, then run the script. The committed `DSS/cas_dtxsid_mapping.csv` is already built, so this is only needed to refresh it. The repo is set up so this file is **not** in LFS (see `.gitattributes`), so Cloud gets the real file.
 
 2. **Commit and push** the generated CSV:
    ```bash
@@ -71,7 +71,7 @@ To get DTXSID on the deployed app:
 
 3. Redeploy the app on Streamlit Cloud; it will load the CSV and show DTXSID.
 
-- **Local runs:** With `git lfs pull`, the 13 `.xlsx` files are real and the app uses them (or the CSV if present).  
+- **Local runs:** The app uses `data/chemical_db.sqlite` when present, otherwise `DSS/cas_dtxsid_mapping.csv` (or another `.csv`/`.xlsx` mapping placed in `DSS/`).  
 - **Cloud:** Only the non-LFS CSV is available; the app loads it and skips LFS pointer files.
 
 ## 📋 Enhanced DSSTox fields

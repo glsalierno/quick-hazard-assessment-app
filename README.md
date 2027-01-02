@@ -144,10 +144,10 @@ For **faster lookups**, you can build a single SQLite database that combines DSS
 - .gitattributes # Git LFS tracking for DSS/*.csv, DSS/*.xlsx
 - DSS/ # DSSTox local database (LFS-tracked)
  - README.md # Source, LFS instructions, update steps
- - cas_dtxsid_mapping.csv # (user-downloaded; add to repo via LFS)
+ - cas_dtxsid_mapping.csv # CAS-DTXSID mapping built from the DSSTox Excel dumps (stored in Git, not LFS)
 - COMPTOX_Public (Data Excel Files Folder)/ # ToxValDB Excel files (optional; LFS)
  - Data Excel Files/*.xlsx
-- COMPTOX_Public (Data MySQL Dump File Folder)/ # MySQL dump (optional)
+- COMPTOX_Public (Data MySQL Dump File Folder)/ # README for the optional ToxValDB MySQL dump (the dump itself is not stored here)
 - data/ # Built SQLite DB (after setup_chemical_db.py) plus bundled CAMEO NFPA
  - chemical_db.sqlite
  - cameo_nfpa.sqlite  # Slim CAMEO Chemicals NFPA 704 extract
